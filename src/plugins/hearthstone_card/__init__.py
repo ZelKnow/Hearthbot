@@ -69,7 +69,7 @@ async def handle_receive(bot: Bot, event: Event, state: T_State):
     raw = str(event.get_message()).strip()
     if re.match(r"[\\/]\s*[1-9]\d*$", raw):
         num = int(raw[1:]) - 1
-        if num > len(state["cards"]):
+        if num >= len(state["cards"]):
             await hearthstone_card.reject("输入的编号超过结果总数量，请重新输入。")
         card = state["cards"][num]
         msg = await hscard_msg(card, state["args"], state["type"])
